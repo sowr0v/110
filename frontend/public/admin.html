@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — Mijanur Rahman Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/admin-responsive.css">
+</head>
+
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">Mijanur<span>.</span> Admin</div>
+      <p class="login-sub">Sign in to manage portfolio content &amp; messages.</p>
+
+      <div id="login-error" class="alert alert-error hidden"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" class="form-control" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" class="form-control" autocomplete="current-password" required>
+            <button type="button" id="toggle-password" class="password-toggle">Show</button>
+          </div>
+        </div>
+        <button type="submit" id="login-submit" class="btn btn-primary w-100">Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="admin-layout hidden">
+    <aside id="admin-sidebar" class="sidebar">
+      <div class="sidebar-brand">Mijanur<span>.</span> Admin</div>
+      <ul class="nav-list">
+        <li><button type="button" class="nav-btn active" data-panel="dashboard">Dashboard</button></li>
+        <li><button type="button" class="nav-btn" data-panel="profile">Profile &amp; About</button></li>
+        <li><button type="button" class="nav-btn" data-panel="education">Education</button></li>
+        <li><button type="button" class="nav-btn" data-panel="skills">Skills</button></li>
+        <li><button type="button" class="nav-btn" data-panel="projects">Projects</button></li>
+        <li><button type="button" class="nav-btn" data-panel="achievements">Achievements</button></li>
+        <li><button type="button" class="nav-btn" data-panel="services">Services</button></li>
+        <li><button type="button" class="nav-btn" data-panel="counters">Counters</button></li>
+        <li><button type="button" class="nav-btn" data-panel="messages">Messages</button></li>
+        <li><button type="button" class="nav-btn" data-panel="media">CV &amp; Media</button></li>
+        <li><button type="button" class="nav-btn" data-panel="social-links">Social Links</button></li>
+        <li><button type="button" class="nav-btn" data-panel="seo">SEO Settings</button></li>
+        <li><button type="button" class="nav-btn" data-panel="settings">Website Settings</button></li>
+        <li><button type="button" class="nav-btn" data-panel="security">Security</button></li>
+        <li><button type="button" id="logout-btn" class="nav-btn" style="color:#fca5a5;">Logout</button></li>
+      </ul>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn">&#9776; Menu</button>
+          <strong id="topbar-title">Dashboard</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="admin-user-badge" style="font-size:0.84rem;color:var(--muted);"></span>
+          <a href="index.html" class="btn btn-secondary btn-sm">Public Site</a>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- Dashboard Overview -->
+        <section id="panel-dashboard" class="admin-panel">
+          <div class="stats-grid" id="dashboard-stats">
+            <div class="stat-card"><div class="stat-label">Projects</div><div class="stat-value" id="stat-projects">-</div></div>
+            <div class="stat-card"><div class="stat-label">Skills</div><div class="stat-value" id="stat-skills">-</div></div>
+            <div class="stat-card"><div class="stat-label">Achievements</div><div class="stat-value" id="stat-achievements">-</div></div>
+            <div class="stat-card"><div class="stat-label">Education</div><div class="stat-value" id="stat-education">-</div></div>
+            <div class="stat-card"><div class="stat-label">Messages</div><div class="stat-value" id="stat-messages">-</div></div>
+            <div class="stat-card"><div class="stat-label">Unread</div><div class="stat-value" id="stat-unread">-</div></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>System Status</h2></div>
+            <p id="system-health-text" style="color:var(--muted);">Checking backend health...</p>
+          </div>
+        </section>
+
+        <!-- Profile & About -->
+        <section id="panel-profile" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Profile &amp; About Me</h2></div>
+            <form id="profile-form">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Full Name</label><input type="text" id="prof-full-name" class="form-control" required></div>
+                <div class="form-group"><label>Brand Name</label><input type="text" id="prof-brand-name" class="form-control" required></div>
+                <div class="form-group"><label>Greeting</label><input type="text" id="prof-greeting" class="form-control"></div>
+                <div class="form-group"><label>Availability Badge</label><input type="text" id="prof-availability" class="form-control"></div>
+                <div class="form-group"><label>Birthday</label><input type="text" id="prof-birthday" class="form-control"></div>
+                <div class="form-group"><label>University</label><input type="text" id="prof-university" class="form-control"></div>
+                <div class="form-group"><label>Hero Image 1 URL</label><input type="text" id="prof-hero1" class="form-control"></div>
+                <div class="form-group"><label>Hero Image 2 URL</label><input type="text" id="prof-hero2" class="form-control"></div>
+                <div class="form-group"><label>About Image URL</label><input type="text" id="prof-about-img" class="form-control"></div>
+                <div class="form-group"><label>CV URL</label><input type="text" id="prof-cv" class="form-control"></div>
+              </div>
+              <div class="form-group"><label>Hero Roles (comma-separated)</label><input type="text" id="prof-roles" class="form-control"></div>
+              <div class="form-group"><label>Motto Quote</label><textarea id="prof-motto" class="form-control"></textarea></div>
+              <div class="form-group"><label>Biography</label><textarea id="prof-bio" class="form-control"></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section id="panel-education" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add / Edit Education</h2></div>
+            <form id="education-form">
+              <input type="hidden" id="edu-id">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Degree</label><input type="text" id="edu-degree" class="form-control" required></div>
+                <div class="form-group"><label>Institution</label><input type="text" id="edu-institution" class="form-control" required></div>
+                <div class="form-group"><label>Period</label><input type="text" id="edu-period" class="form-control" required></div>
+                <div class="form-group"><label>Order</label><input type="number" id="edu-order" class="form-control" value="0"></div>
+              </div>
+              <div class="form-group"><label>Description</label><textarea id="edu-desc" class="form-control"></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Education</button>
+              <button type="button" id="edu-reset" class="btn btn-secondary">Clear</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Degree</th><th>Institution</th><th>Period</th><th>Actions</th></tr></thead><tbody id="education-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="panel-skills" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add / Edit Skill</h2></div>
+            <form id="skills-form">
+              <input type="hidden" id="skill-id">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Skill Name</label><input type="text" id="skill-name" class="form-control" required></div>
+                <div class="form-group"><label>Category</label><input type="text" id="skill-category" class="form-control" value="core"></div>
+                <div class="form-group"><label>Order</label><input type="number" id="skill-order" class="form-control" value="0"></div>
+                <div class="form-group"><label>Display as Pill?</label><select id="skill-pill" class="form-control"><option value="false">Card</option><option value="true">Tech Pill</option></select></div>
+              </div>
+              <div class="form-group"><label>Description</label><textarea id="skill-desc" class="form-control"></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Skill</button>
+              <button type="button" id="skill-reset" class="btn btn-secondary">Clear</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Name</th><th>Category</th><th>Type</th><th>Actions</th></tr></thead><tbody id="skills-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="panel-projects" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add / Edit Project</h2></div>
+            <form id="projects-form">
+              <input type="hidden" id="proj-id">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Title</label><input type="text" id="proj-title" class="form-control" required></div>
+                <div class="form-group"><label>Tags (comma-separated)</label><input type="text" id="proj-tags" class="form-control"></div>
+                <div class="form-group">
+                  <label>Image URL / Cropped Photo</label>
+                  <div style="display:flex;gap:8px;">
+                    <input type="text" id="proj-img" class="form-control" style="flex:1;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openCropperFor('proj-img', 1.6)">+ Add / Crop Photo</button>
+                  </div>
+                </div>
+                <div class="form-group"><label>Project URL</label><input type="text" id="proj-url" class="form-control"></div>
+                <div class="form-group"><label>Link Label</label><input type="text" id="proj-label" class="form-control" value="View Project"></div>
+                <div class="form-group"><label>Order</label><input type="number" id="proj-order" class="form-control" value="0"></div>
+              </div>
+              <div class="form-group"><label>Description</label><textarea id="proj-desc" class="form-control"></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Project</button>
+              <button type="button" id="proj-reset" class="btn btn-secondary">Clear</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Title</th><th>Tags</th><th>Actions</th></tr></thead><tbody id="projects-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="panel-achievements" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add / Edit Achievement</h2></div>
+            <form id="achievements-form">
+              <input type="hidden" id="ach-id">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Title</label><input type="text" id="ach-title" class="form-control" required></div>
+                <div class="form-group"><label>Tag</label><input type="text" id="ach-tag" class="form-control"></div>
+                <div class="form-group"><label>Category</label><select id="ach-category" class="form-control"><option value="certificate">Certificate</option><option value="workshop">Workshop &amp; Club</option></select></div>
+                <div class="form-group">
+                  <label>Image URL / Cropped Photo</label>
+                  <div style="display:flex;gap:8px;">
+                    <input type="text" id="ach-img" class="form-control" style="flex:1;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openCropperFor('ach-img', 1.333)">+ Add / Crop Photo</button>
+                  </div>
+                </div>
+                <div class="form-group"><label>Order</label><input type="number" id="ach-order" class="form-control" value="0"></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Achievement</button>
+              <button type="button" id="ach-reset" class="btn btn-secondary">Clear</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Title</th><th>Category</th><th>Actions</th></tr></thead><tbody id="achievements-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Services -->
+        <section id="panel-services" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add / Edit Service</h2></div>
+            <form id="services-form">
+              <input type="hidden" id="srv-id">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Title</label><input type="text" id="srv-title" class="form-control" required></div>
+                <div class="form-group"><label>Icon Class</label><input type="text" id="srv-icon" class="form-control" value="flaticon-ideas"></div>
+                <div class="form-group"><label>Link URL</label><input type="text" id="srv-url" class="form-control"></div>
+                <div class="form-group"><label>Order</label><input type="number" id="srv-order" class="form-control" value="0"></div>
+              </div>
+              <div class="form-group"><label>Description</label><textarea id="srv-desc" class="form-control"></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Service</button>
+              <button type="button" id="srv-reset" class="btn btn-secondary">Clear</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Title</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="services-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Counters -->
+        <section id="panel-counters" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add / Edit Counter</h2></div>
+            <form id="counters-form">
+              <input type="hidden" id="cnt-id">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Label</label><input type="text" id="cnt-label" class="form-control" required></div>
+                <div class="form-group"><label>Target Value</label><input type="number" id="cnt-value" class="form-control" min="0" required></div>
+                <div class="form-group"><label>Order</label><input type="number" id="cnt-order" class="form-control" value="0"></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Counter</button>
+              <button type="button" id="cnt-reset" class="btn btn-secondary">Clear</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Label</th><th>Value</th><th>Actions</th></tr></thead><tbody id="counters-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Messages -->
+        <section id="panel-messages" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Contact Messages Inbox</h2>
+              <input type="search" id="msg-search" class="form-control" style="max-width:260px;" placeholder="Search messages...">
+            </div>
+            <div class="table-wrap">
+              <table><thead><tr><th>From</th><th>Subject</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="messages-tbody"></tbody></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CV & Media -->
+        <section id="panel-media" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Photo Cropper &amp; Media Manager</h2>
+              <label class="btn btn-primary btn-sm" style="margin:0;cursor:pointer;">
+                + Upload &amp; Crop Photo
+                <input type="file" id="crop-file-input" accept="image/*" style="display:none;">
+              </label>
+            </div>
+            <div class="alert alert-info">Choose a local photo to crop, rotate, and preview—or register an external HTTPS/Cloudinary URL below.</div>
+            <form id="media-form">
+              <div class="form-grid-2">
+                <div class="form-group"><label>File Name</label><input type="text" id="med-name" class="form-control" required></div>
+                <div class="form-group"><label>Public ID</label><input type="text" id="med-public-id" class="form-control" required></div>
+                <div class="form-group"><label>Resource Type</label><select id="med-type" class="form-control"><option value="image">Image</option><option value="raw">CV / PDF</option></select></div>
+                <div class="form-group"><label>HTTPS URL or Cropped Data</label><input type="text" id="med-url" class="form-control" required></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Media Record</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>File</th><th>Type</th><th>URL</th><th>Actions</th></tr></thead><tbody id="media-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- Social Links -->
+        <section id="panel-social-links" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Add Social Link</h2></div>
+            <form id="social-form">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Platform</label><input type="text" id="soc-platform" class="form-control" required></div>
+                <div class="form-group"><label>Handle</label><input type="text" id="soc-handle" class="form-control"></div>
+                <div class="form-group"><label>URL</label><input type="url" id="soc-url" class="form-control" required></div>
+                <div class="form-group"><label>Icon Class</label><input type="text" id="soc-icon" class="form-control" value="icon-globe"></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Social Link</button>
+            </form>
+          </div>
+          <div class="panel-card table-wrap">
+            <table><thead><tr><th>Platform</th><th>Handle</th><th>URL</th><th>Actions</th></tr></thead><tbody id="social-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <!-- SEO Settings -->
+        <section id="panel-seo" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>SEO Settings</h2></div>
+            <form id="seo-form">
+              <div class="form-group"><label>Site Title</label><input type="text" id="seo-title" class="form-control" required></div>
+              <div class="form-group"><label>Meta Description</label><textarea id="seo-desc" class="form-control"></textarea></div>
+              <div class="form-group"><label>SEO Keywords</label><input type="text" id="seo-keywords" class="form-control"></div>
+              <button type="submit" class="btn btn-primary">Save SEO</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Website Settings -->
+        <section id="panel-settings" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Website &amp; Contact Settings</h2></div>
+            <form id="settings-form">
+              <div class="form-grid-2">
+                <div class="form-group"><label>Contact Email</label><input type="email" id="set-email" class="form-control"></div>
+                <div class="form-group"><label>Contact Phone</label><input type="text" id="set-phone" class="form-control"></div>
+                <div class="form-group"><label>Address</label><input type="text" id="set-address" class="form-control"></div>
+                <div class="form-group"><label>Google Map URL</label><input type="url" id="set-map" class="form-control"></div>
+              </div>
+              <div class="form-group"><label>Footer Text</label><input type="text" id="set-footer" class="form-control"></div>
+              <div class="form-group"><label>AI Chatbot Enabled</label><select id="set-chatbot" class="form-control"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Security -->
+        <section id="panel-security" class="admin-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Change Admin Password</h2></div>
+            <form id="password-form">
+              <div class="form-group"><label>Current Password</label><input type="password" id="sec-current" class="form-control" required></div>
+              <div class="form-group"><label>New Password (min 8 chars)</label><input type="password" id="sec-new" class="form-control" minlength="8" required></div>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Image Cropper Modal -->
+  <div id="crop-modal" class="crop-modal hidden">
+    <div class="crop-dialog">
+      <div class="panel-header" style="margin-bottom:8px;">
+        <h2>Crop &amp; Adjust Photo</h2>
+        <button type="button" id="crop-cancel" class="btn btn-secondary btn-sm">&times; Close</button>
+      </div>
+      <div class="crop-controls">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm crop-ratio" data-ratio="1">1:1 Square</button>
+          <button type="button" class="btn btn-secondary btn-sm crop-ratio" data-ratio="1.333">4:3 Cert</button>
+          <button type="button" class="btn btn-secondary btn-sm crop-ratio" data-ratio="1.6">16:10 Project</button>
+          <button type="button" id="crop-rotate" class="btn btn-secondary btn-sm">Rotate 90&deg;</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label style="font-size:0.8rem;color:var(--muted);">Zoom</label>
+          <input type="range" id="crop-zoom" min="0.5" max="3" step="0.05" value="1">
+        </div>
+      </div>
+      <div class="crop-canvas-wrap">
+        <canvas id="crop-canvas" width="600" height="450"></canvas>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" id="crop-apply" class="btn btn-primary">Apply Crop &amp; Use</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/admin/auth.js"></script>
+  <script src="../js/admin/dashboard.js"></script>
+  <script src="../js/admin/profile.js"></script>
+  <script src="../js/admin/education.js"></script>
+  <script src="../js/admin/skills.js"></script>
+  <script src="../js/admin/projects.js"></script>
+  <script src="../js/admin/achievements.js"></script>
+  <script src="../js/admin/services.js"></script>
+  <script src="../js/admin/counters.js"></script>
+  <script src="../js/admin/messages.js"></script>
+  <script src="../js/admin/media.js"></script>
+  <script src="../js/admin/social-links.js"></script>
+  <script src="../js/admin/seo.js"></script>
+  <script src="../js/admin/settings.js"></script>
+  <script src="../js/admin/admin-app.js"></script>
+</body>
+
+</html>
